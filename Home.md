@@ -1,1 +1,1 @@
-Welcome to the eutxo-l2-interop wiki!
+[Logbook](./logbook.md)
