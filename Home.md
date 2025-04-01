@@ -1,1 +1,1 @@
-[Logbook](./logbook.md)
+[Logbook](./logbook)
