@@ -1,5 +1,47 @@
 Logbook that contains thinking, discussions, pains, joys, events, and experiences that happen while working on this project. It is supposed to be a kind of [Stream of consciousness](https://en.wikipedia.org/wiki/Stream_of_consciousness) that can later be searched, linked to or reviewed. It may also be used as a very informal decision log.
 
+## 2025-04-04
+
+By @ch1bo
+
+- Discussing our take-aways from the paper
+- Glances over the fact that script spending does not generalize easily
+- Collateralization and fee structure is handwavy and could be problematic
+- How to make NFTs minting policy compatible with L2s 
+  - Case on script context and have values for Hydra, Hydrozoa, Midgard, ...?
+  - Equivalent of a spending validator agreeing to be committed into L2
+  - But we would need to delegate trust to Hydra, Midgard etc. when minting happens later on L1
+  - On L1 we can identify that we are minting in e.g. a Hydra fanout and can green-light this if the validator set is enough
+- Interfacing spending validators with L2s (on committing) is equivalent to using them for atomic transactions across L2
+- Atomic transactions across L2s is kind of equal to establishing an L3 (and that same interfacing problem when going L2 -> L3)
+- Spending and minting needs to be compatible with the cross ledger protocol (i.e. the wrap-perform transaction) 
+- Collaterizing NFTs is an issue for any cross-ledger protocol!
+  - While in the L2 case, there may be a chance to avoid duplication as we share the same L1 and a dispute protocol can exist
+  - However that would still mean that one party will only be refundend the collateral instead of the NFT
+  - Also: What's sufficient collateral for one NFT, who decides?
+  - Too high collateral limits liquidity / reach of such an NFT (each intermediary set would need to be liquid enough)
+  - Even harder to estimate for state thread tokens (which ensure contract continuity)
+    - Consolidation of smart contract state is going to be _hard_. 
+- How does the ad-hoc ledger concept scale?
+  - For example in doing multiple hops and routing
+  - In principle, collateral should be sharable across inermediaries (per hop)
+  - We should model this to see wheather the whole feasible the concept is
+  - Timing within payment channel networks is adding up, is this the case here too?
+- Difficulty levels of "asset under interop"
+  - Easiest: one currency value (UTxO = Bitcoin)
+  - Easy: multiple, fungible assets (UTxO-ma, only FT)
+  - Medium: non-fungible tokens (UTxO-ma, also NFTs)
+  - Hardest: fully scriptable spending and minting (EUTxO)
+- Liquidity across the path
+  - Lightning already has the complexity of direction in liquidity
+  - In a full UTxO ledger, it is even more difficult as the assets might not be owned by the validator
+  - Need to know how much collateral is available for route finding
+- Do we even benefit from UTxO ledger model over an account model?
+  - Maybe not?
+  - Would simplify collateral allocation
+  - Indidividual state channel interactions might benefit from it, but for bridging / routing funds across ledgers not so much?
+  - One account for each interop protocol intermediary (= collateral available = liquidity available)
+
 ## 2025-04-01
 
 By @ch1bo
