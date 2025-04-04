@@ -2,7 +2,7 @@ Logbook that contains thinking, discussions, pains, joys, events, and experience
 
 ## 2025-04-04
 
-By @ch1bo
+By @ch1bo and @SwiftlyUnmoving
 
 - Discussing our take-aways from the paper
 - Glances over the fact that script spending does not generalize easily
@@ -41,6 +41,11 @@ By @ch1bo
   - Would simplify collateral allocation
   - Indidividual state channel interactions might benefit from it, but for bridging / routing funds across ledgers not so much?
   - One account for each interop protocol intermediary (= collateral available = liquidity available)
+- What if liveness of L2 breaks down?
+  - Wrapped UTxOs must be recoverable or performable on L1
+  - We should "front load" as much work as possible in the wrapping (aka `verify`) transaction so that `perform` or `dispute` can always fit on L1 even
+- We also mentioned in passing that the only way we could do full script verification (with simulated script context) for `verify` would be by side-stepping the L2 ledger and build support into Hydra/Midgard
+- Also: is there a timeout before a `dispute` can be made? Otherwise we would race between signing `perform` and doing a `dispute` -> or is this not an issue? 
 
 ## 2025-04-01
 
